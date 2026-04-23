@@ -25,7 +25,7 @@ class Base(object):
 
     def filter_name(self):
         """ return the name to put in the VCF header, default is ``name`` + ``threshold`` """
-        return '%s%s' % (self.name, self.threshold)
+        pass
 
 
 class SiteQuality(Base):
@@ -35,8 +35,7 @@ class SiteQuality(Base):
 
     @classmethod
     def customize_parser(self, parser):
-        parser.add_argument('--site-quality', type=int, default=30,
-                help='Filter sites below this quality')
+        pass
 
     def __init__(self, args):
         self.threshold = args.site_quality
@@ -53,8 +52,7 @@ class VariantGenotypeQuality(Base):
 
     @classmethod
     def customize_parser(self, parser):
-        parser.add_argument('--genotype-quality', type=int, default=50,
-                help='Filter sites with no genotypes above this quality')
+        pass
 
     def __init__(self, args):
         self.threshold = args.genotype_quality
